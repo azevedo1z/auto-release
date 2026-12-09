@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
+# shellcheck source=test/support.sh
 source "$(dirname "${BASH_SOURCE[0]}")/support.sh"
 export GITHUB_REPOSITORY=owner/app
 
@@ -9,7 +10,7 @@ first_release_notes() {
     commit "$subject"
   done
   git tag v0.1.0
-  bash "$scripts/release_notes.sh" v0.1.0
+  run_script release_notes v0.1.0
 }
 
 expect 'a "!" before the colon marks a breaking change' \
@@ -36,10 +37,10 @@ git tag v0.1.1
 
 expect 'a later release lists its commits, without the release commit, and links the diff' \
   "$(printf '## Fixes\n\n- keep the navigation bar visible\n\n**Full diff:** https://github.com/owner/app/compare/v0.1.0...v0.1.1')" \
-  "$(bash "$scripts/release_notes.sh" v0.1.1)"
+  "$(run_script release_notes v0.1.1)"
 
 expect 'the footer closes the notes' \
   "$(printf '## Fixes\n\n- keep the navigation bar visible\n\n**Full diff:** https://github.com/owner/app/compare/v0.1.0...v0.1.1\n\nInstall: download the APK below.')" \
-  "$(bash "$scripts/release_notes.sh" v0.1.1 'Install: download the APK below.')"
+  "$(run_script release_notes v0.1.1 'Install: download the APK below.')"
 
 finish

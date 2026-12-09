@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
+# shellcheck source=test/support.sh
 source "$(dirname "${BASH_SOURCE[0]}")/support.sh"
 
 next_version_after() {
@@ -12,7 +13,7 @@ next_version_after() {
     commit "$1"
     shift
   done
-  bash "$scripts/next_version.sh" "$prefix"
+  run_script next_version "$prefix"
 }
 
 expect 'a fix bumps the patch' '0.13.2' \
@@ -43,7 +44,7 @@ new_repository
 commit 'chore: start'
 git tag v2.4.6
 commit 'refactor: drop the old backup reader' 'BREAKING CHANGE: version 1 backups are no longer read'
-expect 'a BREAKING CHANGE footer bumps the major' '3.0.0' "$(bash "$scripts/next_version.sh" v)"
+expect 'a BREAKING CHANGE footer bumps the major' '3.0.0' "$(run_script next_version v)"
 
 new_repository
 commit 'chore: start'
@@ -52,11 +53,11 @@ git checkout --quiet -b feature
 commit 'feat: add the savings box'
 git checkout --quiet -
 git merge --quiet --no-ff --message 'Merge pull request #1 from owner/feature' feature
-expect 'commits merged through a pull request count' '0.3.0' "$(bash "$scripts/next_version.sh" v)"
+expect 'commits merged through a pull request count' '0.3.0' "$(run_script next_version v)"
 
 new_repository
 commit 'feat: start'
-bash "$scripts/next_version.sh" v >/dev/null 2>&1
+run_script next_version v >/dev/null 2>&1
 expect 'a repository without a tag is rejected' '1' "$?"
 
 finish

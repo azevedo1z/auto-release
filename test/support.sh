@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
-scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" && pwd)"
+scripts_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" && pwd)"
 failures=0
 
 new_repository() {
   repository="$(mktemp -d)"
-  cd "$repository"
+  cd "$repository" || exit
   git init --quiet
   git config user.name Test
   git config user.email test@example.com
@@ -27,4 +27,8 @@ expect() {
 
 finish() {
   exit "$((failures > 0))"
+}
+
+run_script() {
+  bash "$scripts_directory/$1.sh" "${@:2}"
 }
