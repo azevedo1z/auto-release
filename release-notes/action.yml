@@ -1,0 +1,29 @@
+name: Release notes
+description: Write the release notes of a tag from the Conventional Commits since the previous tag.
+
+inputs:
+  tag:
+    description: Tag being released.
+    default: ${{ github.ref_name }}
+  footer:
+    description: Text added after the notes.
+    default: ''
+
+outputs:
+  path:
+    description: File holding the notes, in Markdown.
+    value: ${{ steps.notes.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build the release notes from the commits
+      id: notes
+      shell: bash
+      env:
+        TAG: ${{ inputs.tag }}
+        FOOTER: ${{ inputs.footer }}
+      run: |
+        path="$RUNNER_TEMP/release-notes.md"
+        bash "$GITHUB_ACTION_PATH/../scripts/release_notes.sh" "$TAG" "$FOOTER" > "$path"
+        echo "path=$path" >> "$GITHUB_OUTPUT"
