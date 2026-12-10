@@ -1,9 +1,56 @@
-# auto-release
+<h1 align="center">
+  <img src="branding/logo.svg" width="160" alt="auto-release: a steampunk robot head between two wrenches">
+  <br>
+  auto-release
+</h1>
 
-Two GitHub Actions that turn a merge into a release, with no person choosing the version and no AI.
+<p align="center">
+  Two GitHub Actions that turn a merge into a release: the commits choose the version, with no person picking it and no AI.
+</p>
+
+<p align="center">
+  <a href="https://github.com/azevedo1z/auto-release/actions/workflows/ci.yml"><img src="https://github.com/azevedo1z/auto-release/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <img src="https://img.shields.io/badge/GitHub%20Actions-composite-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions: composite"/>
+  <img src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white" alt="Conventional Commits 1.0.0"/>
+  <img src="https://img.shields.io/badge/Bash-scripts-4EAA25?logo=gnubash&logoColor=white" alt="Bash scripts"/>
+  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License: MIT"/>
+</p>
+
+---
 
 - **`azevedo1z/auto-release`** reads the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) since the last tag, writes the next version, pushes the release commit and its tag, and starts your release workflow.
 - **`azevedo1z/auto-release/release-notes`** writes the release notes of a tag from the same commits.
+
+## Table of contents
+
+- [Why auto-release](#why-auto-release)
+- [How it works](#how-it-works)
+- [The version rule](#the-version-rule)
+- [Releasing on every merge](#releasing-on-every-merge)
+- [Release notes](#release-notes)
+- [Security](#security)
+- [Development](#development)
+- [License](#license)
+
+## Why auto-release
+
+- **The history decides.** The same commits always give the same version, so a release needs no meeting, no label and no manual bump.
+- **Nothing to install.** Both actions are composite actions made of three Bash scripts; they need only Git and the `gh` CLI already on GitHub runners.
+- **Small enough to read.** You can audit everything that runs with write access to your repository in a few minutes.
+- **Quiet when there is nothing to ship.** A merge of only `docs`, `chore` or `ci` commits releases nothing.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Merge to the branch] --> B[Read the commits<br>since the last tag]
+    B --> C{feat, fix, perf<br>or breaking?}
+    C -- no --> D[Nothing released]
+    C -- yes --> E[Write the next version]
+    E --> F["Push chore(release) commit<br>and its tag"]
+    F --> G[Start the release workflow<br>on the tag]
+    G --> H[release-notes writes<br>the notes]
+```
 
 ## The version rule
 
@@ -77,6 +124,24 @@ When the checked-out commit is no longer the tip of the branch, the action relea
     GH_TOKEN: ${{ github.token }}
 ```
 
+For the commits `feat: filter runs by branch`, `fix(diff)!: drop the legacy parser` and `docs: explain the token scopes` after `v1.2.0`, the notes of `v2.0.0` are:
+
+```markdown
+## Features
+
+- filter runs by branch
+
+## Fixes
+
+- **Breaking:** drop the legacy parser
+
+## Other changes
+
+- explain the token scopes
+
+**Full diff:** https://github.com/owner/repo/compare/v1.2.0...v2.0.0
+```
+
 The notes group the commit subjects since the previous tag under Features, Fixes and Other changes, mark breaking changes, leave out `chore(release)` commits and end with a link to the full diff. The input `tag` defaults to the ref that started the workflow, and `footer` adds a closing paragraph. The checkout needs `fetch-depth: 0`.
 
 ## Security
@@ -93,3 +158,7 @@ shellcheck --external-sources scripts/*.sh test/*.sh
 ```
 
 The tests build throwaway Git repositories, so they need only Bash and Git.
+
+## License
+
+[MIT](LICENSE)
