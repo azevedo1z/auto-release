@@ -22,11 +22,16 @@ write_gradle() {
     "$file"
 }
 
+write_msbuild() {
+  sed -E -i "s|<Version>[^<]*</Version>|<Version>$version</Version>|" Directory.Build.props
+}
+
 case "$kind" in
   pubspec) write_pubspec ;;
   gradle) write_gradle ;;
+  msbuild) write_msbuild ;;
   *)
-    echo "Unknown version file kind: $kind (expected pubspec or gradle)." >&2
+    echo "Unknown version file kind: $kind (expected pubspec, gradle or msbuild)." >&2
     exit 1
     ;;
 esac

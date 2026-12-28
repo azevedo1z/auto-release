@@ -22,6 +22,11 @@ run_script write_version gradle 0.2.0
 expect 'gradle gets the versionName and the next versionCode' \
   "$(printf '    defaultConfig {\n        targetSdk = 36\n        versionCode = 4\n        versionName = "0.2.0"\n    }\n')" "$(cat app/build.gradle.kts)"
 
+printf '<Project>\n  <PropertyGroup>\n    <Version>1.0.0</Version>\n    <LangVersion>latest</LangVersion>\n  </PropertyGroup>\n</Project>\n' > Directory.Build.props
+run_script write_version msbuild 1.1.0
+expect 'msbuild gets the Version and keeps the other properties' \
+  "$(printf '<Project>\n  <PropertyGroup>\n    <Version>1.1.0</Version>\n    <LangVersion>latest</LangVersion>\n  </PropertyGroup>\n</Project>\n')" "$(cat Directory.Build.props)"
+
 run_script write_version npm 1.0.0 >/dev/null 2>&1
 expect 'an unknown kind is rejected' '1' "$?"
 
