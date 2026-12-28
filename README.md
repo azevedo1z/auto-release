@@ -41,16 +41,9 @@
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Merge to the branch] --> B[Read the commits<br>since the last tag]
-    B --> C{feat, fix, perf<br>or breaking?}
-    C -- no --> D[Nothing released]
-    C -- yes --> E[Write the next version]
-    E --> F["Push chore(release) commit<br>and its tag"]
-    F --> G[Start the release workflow<br>on the tag]
-    G --> H[release-notes writes<br>the notes]
-```
+<p align="center">
+  <img src="branding/how-it-works.svg" alt="A merge to the branch makes auto-release read the commits since the last tag. Without a feat, fix, perf or breaking commit, nothing is released. With one, it writes the next version, pushes the chore(release) commit and its tag, and starts the release workflow on the tag, where release-notes writes the notes." width="860"/>
+</p>
 
 ## The version rule
 
