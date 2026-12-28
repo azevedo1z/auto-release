@@ -3,7 +3,7 @@ description: Bump the version from the Conventional Commits since the last tag, 
 
 inputs:
   version-file:
-    description: Where the version lives. "pubspec" (pubspec.yaml) or "gradle" (app/build.gradle.kts).
+    description: Where the version lives. "pubspec" (pubspec.yaml), "gradle" (app/build.gradle.kts) or "msbuild" (Directory.Build.props).
     required: true
   tag-prefix:
     description: Text before the version in the tag name.

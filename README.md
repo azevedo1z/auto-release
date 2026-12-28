@@ -96,7 +96,7 @@ jobs:
 
 | Input | Default | Meaning |
 | --- | --- | --- |
-| `version-file` | required | `pubspec` writes `version: X.Y.Z+N` in `pubspec.yaml` and raises `N` when there is one. `gradle` writes `versionName` and raises `versionCode` in `app/build.gradle.kts`. |
+| `version-file` | required | `pubspec` writes `version: X.Y.Z+N` in `pubspec.yaml` and raises `N` when there is one. `gradle` writes `versionName` and raises `versionCode` in `app/build.gradle.kts`. `msbuild` writes `<Version>` in `Directory.Build.props`, for .NET. |
 | `tag-prefix` | `v` | Text before the version in the tag name. Use `''` for tags like `1.6.0`. |
 | `release-workflow` | `release.yml` | Workflow started on the new tag. |
 | `branch` | the default branch | Branch that receives the release commit. |
